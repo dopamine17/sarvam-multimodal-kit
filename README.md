@@ -1,4 +1,25 @@
-# Sarvam Multimodal Kit
+# Listen In · Sarvam Multimodal Kit
+
+[Try ten languages](https://listen-in-sarvam-kit.dhairyalabs.workers.dev/) · [Watch the demo](https://listen-in-sarvam-kit.dhairyalabs.workers.dev/walkthrough.mp4)
+
+What if someone in your family finds a printed notice easier to understand by ear? Pick a language and press Listen. Switch languages to compare the same library reminder, then use the audio controls to replay a tricky phrase.
+
+The public example uses pre-generated Mayura translations and Bulbul speech in Gujarati, Hindi, Marathi, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam and Odia. No API key or microphone required to listen. Machine translations can make mistakes. Check times and dates against the original.
+
+## Make your own notice
+
+Use Node.js 22.17+ with SARVAM_API_KEY set in your environment. From a fresh checkout run the following commands. Generation sends your message to Sarvam and makes 20 billable API calls. Use a non-sensitive example.
+
+```sh
+node generate.mjs "The library closes at three today. Please return your books before lunch."
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8080/ and select a language. The generator writes each WAV and a JSON manifest under audio/ and refuses to overwrite existing files. Move the audio folder aside before rerunning. Serve only the HTML and audio folder for public hosting. Keep your keys outside the web root.
+
+To compare speech recognition with the translated text, run `node companion.mjs timings audio/gu.wav` (one additional Saaras call). Expect normalization such as spoken numbers becoming digits. For document input, dictation and voice agents see [the companion guide](COMPANION.md).
+
+## Sarvam Multimodal Kit
 
 A small Node.js toolkit for building multilingual prototypes during the Sarvam Year-End Hackathon. It accepts code-mixed speech, text or a single image and prints JSON.
 

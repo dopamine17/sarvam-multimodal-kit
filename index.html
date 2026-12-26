@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Listen In · Multilingual notices</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4eb;color:#133930;margin:0;font:17px/1.5 system-ui}main{max-width:850px;margin:auto;padding:4vh 5vw}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}strong{font-size:24px;letter-spacing:-1px}small,footer{font-size:14px}h1{font:normal clamp(28px,4vw,42px)/1.18 Georgia;margin:18px 0 24px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}button,a{color:inherit}button{cursor:pointer;border:1px solid #13393044;border-radius:12px;background:transparent;font:inherit;font-size:15px;padding:11px 2px}button[aria-pressed=true]{background:#144f43;color:white}section{background:#123e35;color:white;border-radius:22px;padding:24px;margin:20px 0}p{font-size:24px;min-height:112px;margin:12px 0}audio{width:100%}#play{background:#f7cb75;color:#14332b;font-weight:bold;padding:10px 20px}section small{color:#fae0a1}footer{color:#44665c}@media(max-width:620px){nav{grid-template-columns:repeat(2,1fr)}button{padding:6px}p{font-size:19px;min-height:0}main{padding:16px}section{padding:16px}}
+</style>
+<main><header><strong>◖ Listen In</strong><small>LIBRARY NOTICE · ENGLISH</small></header>
+<h1 id="source">Loading notice…</h1><nav aria-label="Choose language"></nav>
+<section><header><small id="label"></small><button id="play">▶ Listen</button></header><p></p><audio controls></audio></section>
+<footer>Pre-generated with Sarvam Mayura + Bulbul <a href="https://listen-in-sarvam-kit.dhairyalabs.workers.dev/walkthrough.mp4">Watch demo</a> <a href="https://github.com/dopamine17/sarvam-multimodal-kit">Source ↗</a></footer></main>
+<script type="module">
+const $=s=>document.querySelector(s), player=$('audio');
+const data=await fetch('audio/notice.json').then(r=>r.json());
+$('#source').textContent=data.message;
+function choose(sample){
+  for(const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed',b.textContent===sample.name);
+  $('p').lang=sample.code==='od'?'or':sample.code;
+  $('p').textContent=sample.text;
+  $('#label').textContent=sample.name.toUpperCase()+' · TRANSLATION';
+  player.src='audio/'+sample.code+'.wav';
+}
+for(const sample of data.samples){
+  const b=document.createElement('button');
+  b.textContent=sample.name;
+  b.onclick=()=>choose(sample);
+  $('nav').append(b);
+}
+$('#play').onclick=()=>player.paused?player.play():player.pause();
+player.onplay=()=>$('#play').textContent='Ⅱ Pause';
+player.onpause=()=>$('#play').textContent='▶ Listen';
+choose(data.samples[0]);
+</script></html>
